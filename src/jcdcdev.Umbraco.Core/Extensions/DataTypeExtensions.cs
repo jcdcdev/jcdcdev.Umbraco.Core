@@ -62,6 +62,7 @@ public static class DataTypeExtensions
         global::Umbraco.Cms.Core.Constants.PropertyEditors.Aliases.EntityDataPicker,
         global::Umbraco.Cms.Core.Constants.PropertyEditors.Aliases.TimeOnly,
         global::Umbraco.Cms.Core.Constants.PropertyEditors.Aliases.DropDownListFlexible,
+        global::Umbraco.Cms.Core.Constants.PropertyEditors.Aliases.MultipleDropDown,
         global::Umbraco.Cms.Core.Constants.PropertyEditors.Aliases.Grid,
         global::Umbraco.Cms.Core.Constants.PropertyEditors.Aliases.ImageCropper,
         global::Umbraco.Cms.Core.Constants.PropertyEditors.Aliases.Integer,
