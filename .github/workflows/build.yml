@@ -11,3 +11,7 @@ jobs:
         with:
           project-name: jcdcdev.Umbraco.Core
           project-path: src/jcdcdev.Umbraco.Core/jcdcdev.Umbraco.Core.csproj
+      - name: Test
+        uses: jcdcdev/jcdcdev.Umbraco.GitHub.Test@v17
+        with:
+          solution-path: src/jcdcdev.Umbraco.Core.sln
