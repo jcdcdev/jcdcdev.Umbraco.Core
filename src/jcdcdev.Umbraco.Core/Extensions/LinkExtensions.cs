@@ -25,29 +25,8 @@ public static class LinkExtensions
 
         try
         {
-            var pathAndQuery = link.Url.Split("?");
-            var path = pathAndQuery[0];
-            if (!path.StartsWith("/"))
-            {
-                return path;
-            }
-
-            var query = pathAndQuery.Length > 1 ? pathAndQuery[1] : string.Empty;
             var applicationUrl = StaticServiceProvider.Instance.GetRequiredService<IUmbracoContextAccessor>().GetRequiredUmbracoContext().CleanedUmbracoUrl;
-            var b = new UriBuilder(applicationUrl)
-            {
-                Scheme = "https",
-                Port = -1,
-                Path = path,
-                Query = query
-            };
-
-            if (mode != UrlMode.Absolute)
-            {
-                b.Host = string.Empty;
-            }
-
-            return b.Uri.ToString();
+            return BuildInternalUrl(link, applicationUrl, mode);
         }
         catch (Exception e)
         {
@@ -55,5 +34,37 @@ public static class LinkExtensions
         }
 
         return string.Empty;
+    }
+
+    internal static string BuildInternalUrl(Link link, Uri applicationUrl, UrlMode mode)
+    {
+        var url = link.Url;
+        if (string.IsNullOrWhiteSpace(url))
+        {
+            return string.Empty;
+        }
+
+        var pathAndQuery = url.Split("?");
+        var path = pathAndQuery[0];
+        var query = pathAndQuery.Length > 1 ? pathAndQuery[1] : string.Empty;
+        if (!path.StartsWith("/"))
+        {
+            return url;
+        }
+
+        if (mode != UrlMode.Absolute)
+        {
+            return string.IsNullOrEmpty(query) ? path : $"{path}?{query}";
+        }
+
+        var b = new UriBuilder(applicationUrl)
+        {
+            Scheme = "https",
+            Port = -1,
+            Path = path,
+            Query = query
+        };
+
+        return b.Uri.ToString();
     }
 }
