@@ -26,6 +26,10 @@
         <PackageReference Include="Umbraco.Cms.Web.Common" Version="[19.0.0,20.0.0)" />
     </ItemGroup>
 
+    <ItemGroup>
+        <InternalsVisibleTo Include="jcdcdev.Umbraco.Core.Tests" />
+    </ItemGroup>
+
     <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
         <Major>19</Major>
         <Minor>$([System.DateTime]::UtcNow.ToString(`yyyy`))</Minor>

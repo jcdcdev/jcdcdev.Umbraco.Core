@@ -27,6 +27,8 @@ public record ConditionManifest : IConditionManifestBuilder
     public object[]? OneOf { get; init; }
     public object[]? AllOf { get; init; }
     public object[]? NoneOf { get; init; }
+    public int? Frequency { get; init; }
+    public int? Offset { get; init; }
 
     // ── Builder entry point ───────────────────────────────────────────────────
 
@@ -50,7 +52,7 @@ public record ConditionManifest : IConditionManifestBuilder
 
     /// <summary>Toggles on and off based on the frequency set in seconds.</summary>
     public static ConditionManifest Switch(int frequencySeconds) =>
-        new ConditionManifest(Constants.Conditions.Switch) with { Match = frequencySeconds };
+        new ConditionManifest(Constants.Conditions.Switch) with { Frequency = frequencySeconds };
 
     /// <summary>Requires the app to have more than one language.</summary>
     public static ConditionManifest MultipleAppLanguages() => For(Constants.Conditions.MultipleAppLanguages);
@@ -63,7 +65,7 @@ public record ConditionManifest : IConditionManifestBuilder
 
     /// <summary>Delays availability of the extension by the given number of milliseconds.</summary>
     public static ConditionManifest Delay(int offsetMilliseconds) =>
-        new ConditionManifest(Constants.Conditions.Delay) with { Match = offsetMilliseconds };
+        new ConditionManifest(Constants.Conditions.Delay) with { Offset = offsetMilliseconds };
 
     /// <summary>Requires (or excludes) the extension being rendered within a routable context.</summary>
     public static ConditionManifest IsRoutableContext(bool match = true) =>
@@ -205,6 +207,12 @@ public record ConditionManifest : IConditionManifestBuilder
     /// <summary>Requires the current user to be allowed to access the Media recycle bin.</summary>
     public static ConditionManifest CurrentUserAllowMediaRecycleBin() => For(Constants.Conditions.CurrentUserAllowMediaRecycleBin);
 
+    /// <summary>Requires the current user to be allowed to access the Element recycle bin.</summary>
+    public static ConditionManifest CurrentUserAllowElementRecycleBin() => For(Constants.Conditions.CurrentUserAllowElementRecycleBin);
+
+    /// <summary>Requires the current user to have Document Blueprint access.</summary>
+    public static ConditionManifest CurrentUserDocumentBlueprintAccess() => For(Constants.Conditions.CurrentUserDocumentBlueprintAccess);
+
     // ── User Management Actions ───────────────────────────────────────────────
 
     public static ConditionManifest UserAllowChangePassword() => For(Constants.Conditions.UserAllowChangePassword);
@@ -221,14 +229,34 @@ public record ConditionManifest : IConditionManifestBuilder
 
     /// <summary>Requires the current user to have specific Document permissions (e.g. "Umb.Document.Save").</summary>
     public static ConditionManifest UserPermissionDocument(string permission) =>
-        new ConditionManifest(Constants.Conditions.UserPermissionDocument) with { Match = permission };
+        new ConditionManifest(Constants.Conditions.UserPermissionDocument) with { AllOf = [permission] };
+
+    /// <summary>Requires the current user to have all of the specified Document permissions.</summary>
+    public static ConditionManifest UserPermissionDocument(params string[] permissions) =>
+        new ConditionManifest(Constants.Conditions.UserPermissionDocument) with { AllOf = permissions.Cast<object>().ToArray() };
 
     /// <summary>Requires the current user to have the required permission for the Document's property values.</summary>
     public static ConditionManifest UserPermissionDocumentPropertyValue() => For(Constants.Conditions.UserPermissionDocumentPropertyValue);
 
     /// <summary>Requires the current user to have the required permission for the given Language.</summary>
     public static ConditionManifest UserPermissionLanguage(string language) =>
-        new ConditionManifest(Constants.Conditions.UserPermissionLanguage) with { Match = language };
+        new ConditionManifest(Constants.Conditions.UserPermissionLanguage) with { AllOf = [language] };
+
+    /// <summary>Requires the current user to have all of the specified Language permissions.</summary>
+    public static ConditionManifest UserPermissionLanguage(params string[] languages) =>
+        new ConditionManifest(Constants.Conditions.UserPermissionLanguage) with { AllOf = languages.Cast<object>().ToArray() };
+
+    /// <summary>Requires the current user to have all of the specified Element permissions.</summary>
+    public static ConditionManifest UserPermissionElement(params string[] permissions) =>
+        new ConditionManifest(Constants.Conditions.UserPermissionElement) with { AllOf = permissions.Cast<object>().ToArray() };
+
+    /// <summary>Requires the current user to have all of the specified Element Folder permissions.</summary>
+    public static ConditionManifest UserPermissionElementFolder(params string[] permissions) =>
+        new ConditionManifest(Constants.Conditions.UserPermissionElementFolder) with { AllOf = permissions.Cast<object>().ToArray() };
+
+    /// <summary>Requires the current user to have all of the specified Element or Element Folder permissions.</summary>
+    public static ConditionManifest UserPermissionElementOrElementFolder(params string[] permissions) =>
+        new ConditionManifest(Constants.Conditions.UserPermissionElementOrElementFolder) with { AllOf = permissions.Cast<object>().ToArray() };
 
     /// <summary>
     /// Fallback permission condition. Chain with <c>WithAllOf</c> or <c>WithOneOf</c>.
@@ -250,4 +278,17 @@ public record ConditionManifest : IConditionManifestBuilder
     public static ConditionManifest BlockEntryShowContentEdit() => For(Constants.Conditions.BlockEntryShowContentEdit);
     public static ConditionManifest BlockWorkspaceIsExposed() => For(Constants.Conditions.BlockWorkspaceIsExposed);
     public static ConditionManifest BlockWorkspaceIsReadOnly() => For(Constants.Conditions.BlockWorkspaceIsReadOnly);
+    public static ConditionManifest BlockEntryHasExternalContent() => For(Constants.Conditions.BlockEntryHasExternalContent);
+    public static ConditionManifest BlockEntryHasSettings() => For(Constants.Conditions.BlockEntryHasSettings);
+    public static ConditionManifest BlockEntryIsAllowedInLibrary() => For(Constants.Conditions.BlockEntryIsAllowedInLibrary);
+    public static ConditionManifest BlockEntryIsExposed() => For(Constants.Conditions.BlockEntryIsExposed);
+    public static ConditionManifest BlockEntryIsReadOnly() => For(Constants.Conditions.BlockEntryIsReadOnly);
+    public static ConditionManifest BlockEntryIsUnsupported() => For(Constants.Conditions.BlockEntryIsUnsupported);
+    public static ConditionManifest BlockWorkspaceHasContent() => For(Constants.Conditions.BlockWorkspaceHasContent);
+
+    // ── Tree ──────────────────────────────────────────────────────────────────
+
+    /// <summary>Requires the current Tree Alias to match the one specified.</summary>
+    public static ConditionManifest TreeAlias(string treeAlias) =>
+        new ConditionManifest(Constants.Conditions.TreeAlias) with { Match = treeAlias };
 }

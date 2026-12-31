@@ -7,4 +7,6 @@ public interface IConditionManifest
     object[]? OneOf { get; }
     object[]? AllOf { get; }
     object[]? NoneOf { get; }
+    int? Frequency { get; }
+    int? Offset { get; }
 }
