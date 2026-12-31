@@ -52,7 +52,7 @@ public static class FileSystemExtensions
 
     public static void DeleteDirectoryIfExists(this IFileSystem fileSystem, string path, bool recursive = false)
     {
-        if (!fileSystem.DirectoryExists(path))
+        if (fileSystem.DirectoryExists(path))
         {
             fileSystem.DeleteDirectory(path, recursive);
         }
