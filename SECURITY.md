@@ -24,8 +24,6 @@ The following table outlines the versions of the project that are currently supp
 | [15.x](https://github.com/jcdcdev/jcdcdev.Umbraco.Core/tree/v15) | 15 | 2025-11-14 |
 | [16.x](https://github.com/jcdcdev/jcdcdev.Umbraco.Core/tree/v16) | 16 | 2026-06-12 |
 
-
-
 ## Future Support
 
 Project maintainers plan to support all STS (Short-Term Support) and LTS (Long-Term Support) versions of Umbraco. However, exact release dates cannot be guaranteed.
